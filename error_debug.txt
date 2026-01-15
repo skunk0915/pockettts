@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\utils\_http.py", line 657, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/kyutai/pocket-tts/resolve/main/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\OW\pj\pockettts\debug_hf.py", line 7, in <module>
+    path = hf_hub_download(repo_id='kyutai/pocket-tts', filename='config.json')
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\file_download.py", line 1024, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\file_download.py", line 1099, in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        repo_id=repo_id,
+        ^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        relative_filename=relative_filename,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\file_download.py", line 1691, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+        url=url,
+    ...<4 lines>...
+        retry_on_errors=retry_on_errors,
+    )
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\file_download.py", line 1614, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects(
+        method="HEAD", url=url, headers=hf_headers, timeout=timeout, retry_on_errors=retry_on_errors
+    )
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\file_download.py", line 309, in _httpx_follow_relative_redirects
+    hf_raise_for_status(response)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\OW\AppData\Roaming\Python\Python313\site-packages\huggingface_hub\utils\_http.py", line 671, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-69685d90-50a0bc9552b818626081bab9;b113e668-7622-4ef0-a4c3-a257bcc2b119)
+
+Entry Not Found for url: https://huggingface.co/kyutai/pocket-tts/resolve/main/config.json.

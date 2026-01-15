@@ -1,0 +1,6 @@
+pocket-tts
+scipy
+gradio
+torch
+torchvision
+torchaudio
